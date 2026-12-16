@@ -1,0 +1,15 @@
+-- Run from the project root:  mysql --local-infile=1 -u root -p < database/02_load_data.sql
+USE sales_db;
+SET FOREIGN_KEY_CHECKS = 0;
+LOAD DATA LOCAL INFILE 'data/clean/customers.csv' INTO TABLE customers FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+LOAD DATA LOCAL INFILE 'data/clean/sellers.csv' INTO TABLE sellers FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+LOAD DATA LOCAL INFILE 'data/clean/products.csv' INTO TABLE products FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+LOAD DATA LOCAL INFILE 'data/clean/orders.csv' INTO TABLE orders FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+LOAD DATA LOCAL INFILE 'data/clean/order_items.csv' INTO TABLE order_items FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+LOAD DATA LOCAL INFILE 'data/clean/order_payments.csv' INTO TABLE order_payments FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- Sanity check
+SELECT 'customers' t, COUNT(*) n FROM customers UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'order_items', COUNT(*) FROM order_items UNION ALL SELECT 'order_payments', COUNT(*) FROM order_payments
+UNION ALL SELECT 'products', COUNT(*) FROM products UNION ALL SELECT 'sellers', COUNT(*) FROM sellers;
