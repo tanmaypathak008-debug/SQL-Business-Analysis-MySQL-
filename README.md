@@ -77,6 +77,3 @@ Tested on MariaDB 10.11 (MySQL-compatible); I have not run it on Oracle MySQL it
 
 ## Credits
 Data: Olist, Brazilian E-Commerce Public Dataset (CC BY-NC-SA 4.0).
-
-## Author
-Your Name · [LinkedIn](https://linkedin.com/in/your-profile) · [GitHub](https://github.com/your-username)
